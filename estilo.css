@@ -62,6 +62,7 @@ h1{font-size:clamp(4.25rem,9.2vw,8.75rem);line-height:.84;font-weight:900;font-s
 .cela p{margin-bottom:.7em}
 .quatro .cela{display:grid;grid-template-columns:210px 1fr;gap:28px;align-items:start}
 .quatro .cela h3{margin-top:0}
+@media (min-width:961px){.quatro .cela:last-child{grid-column:1/-1;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}}
 .raras{margin-top:clamp(56px,8vw,96px)}
 .ver{appearance:none;border:0;background:none;font:inherit;font-weight:700;padding:.15em 0;cursor:pointer;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--k);text-align:left;color:inherit}
 .ver:hover{background:var(--k);color:#fff;text-decoration-color:transparent;box-shadow:0 0 0 6px var(--k)}
@@ -90,10 +91,11 @@ h1{font-size:clamp(4.25rem,9.2vw,8.75rem);line-height:.84;font-weight:900;font-s
 /* mural s19 */
 .mural{display:grid;grid-template-columns:repeat(12,1fr);gap:36px 24px;margin-top:3rem}
 .mural a{grid-column:span 4;text-decoration:none;display:block}
-.mural a:nth-child(5n+1){grid-column:span 7}.mural a:nth-child(5n+2){grid-column:span 5}
+.mural a:nth-child(5n+2){grid-column:span 7}.mural a:nth-child(5n+3){grid-column:span 5}.mural a:first-child{grid-column:1/-1}
 .mural .q{overflow:hidden;background:#111;border:9px solid #17181a}
 .mural img{width:100%;height:clamp(200px,21vw,290px);object-fit:cover;transition:transform .5s}
-.mural a:nth-child(5n+1) img,.mural a:nth-child(5n+2) img{height:clamp(220px,27vw,370px)}
+.mural a:nth-child(5n+2) img,.mural a:nth-child(5n+3) img{height:clamp(220px,27vw,370px)}
+.mural a:first-child img{height:clamp(260px,40vw,540px);object-position:50% 42%}
 .mural a:hover img,.mural a:focus-visible img{transform:scale(1.045)}
 .mural strong{display:block;font-stretch:70%;font-weight:800;font-size:1.6rem;line-height:1.1;margin-top:.7rem}
 .mural span{display:block;max-width:46ch;line-height:1.45}
@@ -192,8 +194,8 @@ dialog::backdrop{background:#08080acc}
 .vidro{border-width:9px}
 .tres{grid-template-columns:1fr}.tres .cela{display:grid;grid-template-columns:minmax(110px,32%) 1fr;gap:20px}.tres .cela h3{margin-top:0}
 .quatro{grid-template-columns:1fr}.quatro .cela{grid-template-columns:minmax(110px,32%) 1fr;gap:20px}
-.mural a,.mural a:nth-child(5n+1),.mural a:nth-child(5n+2){grid-column:span 6}
-.mural img,.mural a:nth-child(n) img{height:34vw}
+.mural a:nth-child(n+2){grid-column:span 6}
+.mural a:nth-child(n+2) img{height:34vw}
 .setor{grid-template-columns:1fr}.setor ul{columns:1}
 .especiais{grid-template-columns:1fr}.conversas{columns:1}
 }
