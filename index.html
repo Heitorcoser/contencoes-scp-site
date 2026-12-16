@@ -3,173 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contenções SCP: arquivo do Sítio‑19</title>
-<meta name="description" content="Guia do jogo de Roblox Contenções SCP: todas as anomalias do Sítio‑19, o que cada classe quer dizer, setores e equipes.">
-<meta property="og:title" content="Contenções SCP: arquivo do Sítio‑19">
-<meta property="og:description" content="Não pisque. Todas as anomalias, classes, setores e equipes do jogo.">
-<meta property="og:image" content="fotos/cervo.webp">
-<meta name="theme-color" content="#1a1a1c">
-<link rel="icon" href="icone.svg" type="image/svg+xml">
+<title>Contenções SCP</title>
+<meta name="description" content="Arquivo do jogo de Roblox Contenções SCP: a ficha de cada anomalia do Sítio-19, o que cada classe quer dizer, setores e equipes.">
+<meta property="og:title" content="Contenções SCP">
+<meta property="og:description" content="Conter, proteger e torcer para ninguém piscar. O arquivo do Sítio-19.">
+<meta property="og:image" content="https://heitorcoser.github.io/contencoes-scp-site/fotos/jardim.webp">
+<meta name="theme-color" content="#140505">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..800&family=Montserrat+Alternates:wght@700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<a class="pular" href="#classes">Ir para o conteúdo</a>
-
-<header class="teto">
-  <a class="marca" href="#topo">Contenções SCP</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Seções">
-    <a href="#classes">Classes</a>
-    <a href="#ipe">O cervo</a>
-    <a href="#s19">Feitas aqui</a>
-    <a href="#arquivo">Arquivo</a>
-    <a href="#equipes">Equipes</a>
-  </nav>
-  <a class="jogar" href="https://www.roblox.com/games/130116912048461">Jogar<span> no Roblox</span></a>
+<a class="pular" href="#titulo">Ir para o conteúdo</a>
+<header id="cabeca">
+  <div class="dentro">
+    <a class="marca" href="#inicio"><img src="logo.svg" width="96" height="96" alt=""><span><b>Contenções SCP</b><i>Conter, proteger, não piscar</i></span></a>
+    <form id="busca" role="search"><label class="oculto" for="q">Procurar anomalia</label><input id="q" type="search" autocomplete="off" placeholder="173, sino, pizza"><button>Buscar</button></form>
+  </div>
+  <div class="faixa"><nav class="dentro" aria-label="Principal"><button id="abre" type="button" aria-expanded="false" aria-controls="lado">Menu</button><a href="#anomalias">Anomalias</a><a href="#classes">Classes</a><a href="#equipes">Equipes</a><a href="#sobre">Sobre</a></nav></div>
 </header>
-<div class="listras" aria-hidden="true"></div>
-
-<main id="topo">
-
-<section class="parede obs" data-cor="verde" aria-labelledby="t-obs">
-  <div class="obs-grade">
-    <div class="obs-texto">
-      <h1 id="t-obs">Não pisque.</h1>
-      <p class="abre">Contenções SCP é um jogo de Roblox dentro do Sítio‑19. São <span data-total>50</span> anomalias em sete setores, e todo mundo ali jura que fechou a porta.</p>
-      <p class="aviso-obs" id="aviso" aria-live="polite">Atrás do vidro está o SCP-173. Enquanto alguém olha para ele, ele não se mexe.</p>
-    </div>
-    <div class="janela">
-      <p class="placa">Sala de observação do SCP-173</p>
-      <div class="vidro" id="vidro">
-        <img src="fotos/173-0.webp" width="942" height="606" alt="SCP-173, estátua clara de rosto pintado de vermelho e preto, no meio da cela de concreto" class="on">
-        <img src="fotos/173-1.webp" width="942" height="606" alt="" loading="lazy">
-        <img src="fotos/173-2.webp" width="942" height="606" alt="" loading="lazy">
-        <img src="fotos/173-3.webp" width="942" height="606" alt="" loading="lazy">
-        <i class="palpebra cima"></i><i class="palpebra baixo"></i>
-      </div>
-      <div class="bancada">
-        <button id="piscar" type="button"><span class="botao3d" aria-hidden="true"></span><span class="rot">Piscar</span></button>
-      </div>
-    </div>
-  </div>
-  <div class="barra" aria-hidden="true"></div>
-</section>
-
-<section class="parede classes" id="classes" data-cor="azul" aria-labelledby="t-cl">
-  <div class="miolo">
-    <h2 id="t-cl">O que cada classe quer dizer</h2>
-    <p class="abre">A classe não mede o perigo. Ela mede o trabalho que dá manter a coisa guardada. Um botão que acaba com o mundo é Seguro, desde que ninguém aperte.</p>
-    <div class="tres" id="cl-comuns"></div>
-    <h3 class="raras">As raras</h3>
-    <p class="abre">Nem tudo cabe em fácil, imprevisível ou fujão. Para o resto, a Fundação inventou nomes.</p>
-    <div class="quatro" id="cl-raras"></div>
-  </div>
-  <div class="barra" aria-hidden="true"></div>
-</section>
-
-<section class="ipe" id="ipe" data-cor="ipe" aria-labelledby="t-ipe">
-  <canvas id="petalas" aria-hidden="true"></canvas>
-  <div class="ipe-grade">
-    <figure><img src="fotos/cervo.webp" width="942" height="606" loading="lazy" alt="Cervo marrom com galhos de ipê-amarelo floridos no lugar da galhada, num jardim coberto por cúpula de vidro"></figure>
-    <div class="ipe-texto">
-      <h2 id="t-ipe">O cervo que ninguém quis trancar</h2>
-      <p>No lugar da galhada, ele tem galhos de ipê em flor. Quem chega calmo e de mãos vazias melhora dos ferimentos só de ficar perto. Trancado, as flores murcham e ele adoece.</p>
-      <p>O Comitê de Ética votou, quatro a um, e a porta foi retirada. Hoje o jardim dele fica aberto para o corredor. Às vezes ele sai para andar. Deixe. Ele volta.</p>
-      <p>Só não atire por ali. <a href="#s19-13">O Porteiro</a> mora com ele, vestido com a tal porta, e vai levar você até a saída. Se até ele cansar, o cervo some em pétalas, e aí não tem curativo para ninguém.</p>
-      <a class="abrir" href="#s19-12">Abrir a ficha do S19-12, Ipê</a>
-    </div>
-  </div>
-</section>
-
-<section class="ceu" data-cor="cinza" aria-labelledby="t-ceu">
-  <div class="miolo ceu-grade">
-    <div>
-      <h2 id="t-ceu">Encoste na foto</h2>
-      <p>O SCP-8900-EX é uma contaminação que muda as cores e passa por contato. Este estúdio de 1935 é o último lugar que ela não alcançou. Ou era, até você chegar.</p>
-      <p>A Fundação perdeu essa. Apagou a memória do mundo inteiro, e todos passaram a achar que o céu sempre foi azul.</p>
-      <a class="abrir" href="#scp-8900-ex">Abrir a ficha do Céu Azul</a>
-    </div>
-    <button class="contagio" id="contagio" type="button" aria-label="Encostar na foto do estúdio e espalhar a cor">
-      <img class="pb" src="fotos/scp-8900-ex.webp" width="938" height="606" loading="lazy" alt="Estúdio fotográfico antigo com piso xadrez, câmera de fole e uma lua de papel">
-      <img class="cor" src="fotos/scp-8900-ex.webp" width="938" height="606" loading="lazy" alt="">
-    </button>
-  </div>
-</section>
-
-<section class="parede s19" id="s19" data-cor="vermelho" aria-labelledby="t-s19">
-  <div class="miolo">
-    <h2 id="t-s19">Estas você só encontra aqui</h2>
-    <p class="abre">As anomalias com código S19 não vieram da wiki. Foram descobertas no próprio sítio, ou seja, a gente inventou.</p>
-    <div class="mural" id="mural"></div>
-  </div>
-  <div class="barra" aria-hidden="true"></div>
-</section>
-
-<section class="quadro" id="arquivo" data-cor="dourado" aria-labelledby="t-arq">
-  <div class="miolo">
-    <h2 id="t-arq">Arquivo do sítio</h2>
-    <p class="abre">As fichas são as mesmas do computador do jogo, com a parte que interessa: o que fazer quando a coisa escapa.</p>
-    <form class="busca" id="busca" role="search" onsubmit="return false">
-      <label for="q">Procurar por número ou nome</label>
-      <input id="q" type="search" autocomplete="off" placeholder="173, sino, pizza">
-      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por classe"></div>
-      <p id="conta" aria-live="polite"></p>
-    </form>
-    <div id="setores"></div>
-    <noscript><p>O arquivo precisa de JavaScript para abrir as fichas.</p></noscript>
-  </div>
-</section>
-
-<section class="parede equipes" id="equipes" data-cor="roxo" aria-labelledby="t-eq">
-  <div class="miolo">
-    <h2 id="t-eq">De que lado você acorda</h2>
-    <p class="abre">Seis equipes abertas a todos e três que precisam ser conquistadas. Só Guarda, Força-Tarefa e Caos andam armados. Os outros resolvem no jeito.</p>
-    <img class="foto-eq" src="fotos/equipes.webp" width="1104" height="606" loading="lazy" alt="Cinco funcionários enfileirados no corredor azul, em frente ao refeitório">
-    <div class="rolar"><table>
-      <thead><tr><th scope="col">Equipe</th><th scope="col">O que faz</th><th scope="col">Começa com</th><th scope="col">Vida</th></tr></thead>
-      <tbody id="tb-eq"></tbody>
-    </table></div>
-    <h3>Só para quem merece</h3>
-    <div class="especiais" id="especiais"></div>
-    <h3>Carreiras</h3>
-    <p class="abre">Cada carreira fica salva, mesmo trocando de equipe. No último posto de Guarda, Força-Tarefa e Caos vem uma bazuca junto do uniforme.</p>
-    <div id="carreiras"></div>
-  </div>
-  <div class="barra" aria-hidden="true"></div>
-</section>
-
-<section class="noite" data-cor="apagado" aria-labelledby="t-noite">
-  <div class="miolo">
-    <h2 id="t-noite">Ouvido no corredor</h2>
-    <p class="abre">Os funcionários do sítio trabalham, brigam, jogam lixo no chão e conversam quando acham que ninguém está ouvindo. Estas são falas do jogo.</p>
-    <div class="conversas" id="conversas"></div>
-    <div class="lidia">
-      <h3>Lídia Moura, arquivista</h3>
-      <p>O corpo dela morreu no arquivo, no Incidente 079-03. A gravação continuou no servidor, e responde. Nos terminais do 2º andar ou pelo celular, pergunte onde fica uma sala, como conter uma anomalia ou o que aconteceu com a página dois do relatório.</p>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="miolo">
-    <p><strong>Contenções SCP</strong> é um projeto de fãs, sem ligação oficial com a SCP Foundation Wiki.</p>
-    <p>As anomalias com código SCP se baseiam em textos dos autores da <a href="https://scp-wiki.wikidot.com/">SCP Foundation Wiki</a>, sob licença <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR">CC BY-SA 3.0</a>. Cada ficha leva ao artigo original, onde estão os nomes dos autores. Os textos deste site seguem a mesma licença. O SCP-8900-EX é de tunedtoadeadchannel. As classes Explicado, Hiemal e Cernunnos também vêm da wiki.</p>
-    <p>A aparência clássica do SCP-173 vem da escultura “Untitled 2004”, de Izumi Kato, que não faz parte da licença Creative Commons.</p>
-  </div>
-</footer>
-
-<dialog id="ficha" aria-labelledby="f-nome">
-  <article class="papel">
-    <div class="topo-ficha"><button class="fechar" type="button" aria-label="Fechar a ficha">Fechar</button></div>
-    <div id="f-corpo"></div>
-    <div class="vira"><button type="button" id="ant">Ficha anterior</button><button type="button" id="prox">Próxima ficha</button></div>
-  </article>
-</dialog>
-
+<div class="dentro corpo">
+  <aside id="lado" aria-label="Menu do arquivo"></aside>
+  <main id="pagina" tabindex="-1"><noscript><p>O arquivo precisa de JavaScript para abrir as fichas.</p></noscript></main>
+</div>
+<footer><div class="dentro"><p>Projeto de fãs, sem ligação oficial com a SCP Foundation Wiki. <a href="#sobre">Créditos e licença</a></p><p>Textos sob <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR">CC BY-SA 3.0</a></p></div></footer>
 <script src="dados/fichas.js"></script>
 <script src="site.js"></script>
 </body>
