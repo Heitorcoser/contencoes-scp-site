@@ -3,6 +3,51 @@ const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [..
 const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const limpa = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const espera = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- animações: liga, desliga e limpa ao trocar de página ---------- */
+const raiz = document.documentElement;
+let guardado = null; try { guardado = localStorage.getItem('anima'); } catch (e) { /* navegador sem armazenamento: usa o padrão */ }
+let anima = guardado ? guardado === 'sim' : !calmo;
+raiz.classList.toggle('anima', anima);
+let fim = [];
+const limpaPagina = () => { fim.forEach(f => f()); fim = []; };
+const aCada = (ms, f) => { const t = setInterval(() => { if (!document.hidden) f(); }, ms); fim.push(() => clearInterval(t)); };
+
+/* partículas: pétala, brasa, neve, bolha, gota e nota */
+const TIPOS = {
+  petala: { c: ['#f7c81e', '#ffdb4d', '#eeb010'], v: [26, 56], r: [5, 12], sobe: 0 }, brasa: { c: ['#ff7a1a', '#ffb02e', '#e04312'], v: [40, 110], r: [1.5, 4], sobe: 1 },
+  neve: { c: ['#9cc3e2', '#bcd9ee', '#7fb0d6'], v: [24, 60], r: [2, 5], sobe: 0 }, bolha: { c: ['#58b531', '#8ed23c', '#3f9a22'], v: [30, 80], r: [3, 13], sobe: 1 },
+  gota: { c: ['#2a1a1a55', '#3a202044'], v: [50, 150], r: [2, 5], sobe: 0 }, nota: { c: ['#7a3838', '#b01', '#444'], v: [24, 52], r: [12, 22], sobe: 1 }, gosma: { c: ['#ff9a2e', '#ffb75e'], v: [20, 50], r: [4, 16], sobe: 1 },
+};
+function chuva(pai, tipo, n, fundo) {
+  const c = document.createElement('canvas'); c.className = fundo ? 'chuva fundo' : 'chuva'; c.setAttribute('aria-hidden', 'true'); pai.append(c);
+  const g = c.getContext('2d'); let W, H, vivo = true, ant = performance.now();
+  const med = () => { W = c.width = c.clientWidth; H = c.height = c.clientHeight; }; med();
+  const ent = ([a, b]) => a + Math.random() * (b - a);
+  const nova = (p, y) => { const t = TIPOS[p.t]; return Object.assign(p, { x: p.lado === undefined ? Math.random() * W : (p.lado + Math.random()) * W / 2, y: y ?? (t.sobe ? H + 25 : -25), v: ent(t.v), r: ent(t.r) * (fundo ? 1 : .6), c: t.c[Math.random() * t.c.length | 0], a: Math.random() * 6, f: Math.random() * 6 }); };
+  if (fundo && W < 700) n = n * .5 | 0;
+  const P = Array.from({ length: n }, (_, i) => nova(tipo === 'empate' ? (i % 2 ? { t: 'brasa', lado: 1 } : { t: 'neve', lado: 0 }) : { t: tipo }, Math.random() * H));
+  const passo = t => {
+    if (!vivo) return; requestAnimationFrame(passo); const dt = Math.min(.05, (t - ant) / 1000); ant = t; g.clearRect(0, 0, W, H);
+    for (const p of P) {
+      const up = TIPOS[p.t].sobe; p.y += (up ? -1 : 1) * p.v * dt; p.x += Math.sin(t / 800 + p.f) * (p.t === 'gota' ? 0 : 24) * dt; p.a += dt * .9;
+      if (up ? p.y < -25 : p.y > H + 25) nova(p);
+      g.fillStyle = g.strokeStyle = p.c; g.globalAlpha = p.t === 'brasa' ? .45 + .5 * Math.abs(Math.sin(t / 160 + p.f)) : .85; g.beginPath();
+      if (p.t === 'petala') { g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.scale(1, .4 + .5 * Math.abs(Math.sin(t / 700 + p.f))); g.moveTo(0, -p.r); g.bezierCurveTo(p.r, -p.r, p.r, p.r * .6, 0, p.r); g.bezierCurveTo(-p.r, p.r * .6, -p.r, -p.r, 0, -p.r); g.fill(); g.restore(); }
+      else if (p.t === 'nota') { g.font = `${p.r * 1.4}px serif`; g.fillText(p.f > 3 ? '♪' : '♫', p.x, p.y); }
+      else if (p.t === 'bolha') { g.lineWidth = 2; g.arc(p.x, p.y, p.r, 0, 7); g.stroke(); }
+      else if (p.t === 'gota') { g.ellipse(p.x, p.y, p.r * .6, p.r * 3.4, 0, 0, 7); g.fill(); }
+      else { g.arc(p.x, p.y, p.r, 0, 7); g.fill(); }
+    }
+  };
+  requestAnimationFrame(passo); addEventListener('resize', med);
+  fim.push(() => { vivo = false; removeEventListener('resize', med); c.remove(); });
+}
+const poe = (cls, pai = document.body) => { const d = document.createElement('div'); d.className = cls; d.setAttribute('aria-hidden', 'true'); pai.append(d); fim.push(() => d.remove()); return d; };
+const treme = (el, cls = 'treme') => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+/* o que cada anomalia faz com a página dela */
+const CLIMA = { 's19-12': ['petala', 34], 's19-13': ['petala', 22], 'scp-457': ['brasa', 60], 's19-11': ['empate', 80], 'scp-682': ['bolha', 34], 'scp-106': ['gota', 26], 'scp-035': ['gota', 16], 's19-01': ['nota', 18], 's19-04': ['nota', 18], 'scp-999': ['gosma', 22] };
 
 /* ---------- dados ---------- */
 const K = { Seguro: '#2f9a3a', Euclide: '#e0a000', Keter: '#c81e1e', Thaumiel: '#2c6fc4', Explicado: '#3f9cc4', Hiemal: '#6d7fd0', Cernunnos: '#c79a10', Herne: '#6b7f35' };
@@ -40,7 +85,7 @@ const lista = l => `<ul class="lista">${l.map(linha).join('')}</ul>`;
 const grupos = l => S.map(([n, nome, d]) => { const g = l.filter(f => f.setor === n); return g.length ? `<h2>Setor ${n}: ${nome}</h2><p>${d}</p>${lista(g)}` : ''; }).join('');
 const par = t => t.split('\n').filter(Boolean).map(p => `<p>${esc(p)}</p>`);
 const rotulo = (r, ps) => ps.map((p, i) => i ? p : p.replace('<p>', `<p><strong>${r}:</strong> `)).join('');
-const cartao = (s, faixa, txt) => { const f = porSlug(s); return `<a class="cartao" href="#${s}"><small>${faixa}</small><img src="fotos/${f.foto}" width="942" height="606" alt=""><b>${f.id}: ${f.nome}</b><i>${txt}</i></a>`; };
+const cartao = (s, faixa, txt) => { const f = porSlug(s); return `<a class="cartao" href="#${s}"><small>${faixa}</small><span class="vista porta" data-s="${s}"><img src="fotos/${s === 'scp-173' ? '173-0.webp' : f.foto}" width="942" height="606" alt="">${s === 'scp-173' ? '<i class="palp c"></i><i class="palp b"></i>' : ''}</span><b>${f.id}: ${f.nome}</b><i>${txt}</i></a>`; };
 const legenda = { 'scp-096': 'SCP-096. Rosto coberto pela Segurança.', 'scp-173': 'SCP-173 na sala de observação. Foto tirada por uma equipe de três pessoas.', 'scp-8900-ex': 'O estúdio de 1935, antes do contato.', 's19-13': 'S19-13 no posto dele. O cervo está logo atrás.', 's19-12': 'S19-12 no jardim do corredor B.' };
 
 const P = {
@@ -64,7 +109,7 @@ const P = {
 };
 function secClasse(c) {
   const [a, b, ex] = CL[c], l = F.filter(f => f.classe === c), f = porSlug(ex);
-  return `<section class="classe" style="--k:${K[c]}"><a class="mini" href="#${ex}"><img src="fotos/${f.foto}" width="942" height="606" loading="lazy" alt="${f.id}, ${f.nome}"></a><h2>${c}</h2><p><strong>${a}</strong></p><p>${b}</p><p>No sítio: ${l.length > 5 ? `<a href="#classe-${limpa(c)}">ver os ${l.length}</a>` : l.map(x => elo(x.slug, `${x.id} ${x.nome}`)).join(', ')}</p></section>`;
+  return `<section class="classe" style="--k:${K[c]}"><a class="mini porta" href="#${ex}"><img src="fotos/${f.foto}" width="942" height="606" loading="lazy" alt="${f.id}, ${f.nome}"></a><h2>${c}</h2><p><strong>${a}</strong></p><p>${b}</p><p>No sítio: ${l.length > 5 ? `<a href="#classe-${limpa(c)}">ver os ${l.length}</a>` : l.map(x => elo(x.slug, `${x.id} ${x.nome}`)).join(', ')}</p></section>`;
 }
 classes.forEach(c => P['classe-' + limpa(c)] = ['Classe ' + c, () => `<p><strong>${CL[c][0]}</strong> ${CL[c][1]}</p>${lista(F.filter(f => f.classe === c))}<p>${elo('classes', 'Ver todas as classes')}</p>`]);
 S.forEach(([n, nome, d]) => P['setor-' + n] = [`Setor ${n}: ${nome}`, () => `<p>${d}</p>${lista(F.filter(f => f.setor === n))}`]);
@@ -72,9 +117,11 @@ S.forEach(([n, nome, d]) => P['setor-' + n] = [`Setor ${n}: ${nome}`, () => `<p>
 function foto(f) {
   if (!f.foto) return '';
   const cap = `<figcaption>${legenda[f.slug] || `${f.id}, ${f.nome}.`}</figcaption>`;
-  if (f.slug === 'scp-173') return `<figure class="foto"><div class="cena" id="cena"><img src="fotos/173-0.webp" width="942" height="606" alt="SCP-173, estátua clara de rosto pintado, no meio da cela"><i class="palp c"></i><i class="palp b"></i></div>${cap}<button class="bt" id="piscar" type="button">Piscar</button></figure>`;
-  if (f.slug === 'scp-8900-ex') return `<figure class="foto"><div class="cena" id="cena"><img class="pb" src="fotos/${f.foto}" width="938" height="606" alt="Estúdio fotográfico antigo, com câmera de fole e uma lua de papel"><img class="cor" src="fotos/${f.foto}" width="938" height="606" alt=""></div>${cap}<button class="bt" id="tocar" type="button">Encostar na foto</button></figure>`;
-  return `<figure class="foto"><a href="fotos/${f.foto}"><img src="fotos/${f.foto}" width="942" height="606" alt="${f.nome}, no jogo"></a>${cap}</figure>`;
+  if (f.slug === 'scp-173') return `<figure class="foto"><div class="cena porta" id="cena"><img src="fotos/173-0.webp" width="942" height="606" alt="SCP-173, estátua clara de rosto pintado, no meio da cela"><i class="palp c"></i><i class="palp b"></i></div>${cap}<button class="bt" id="piscar" type="button">Piscar</button></figure>`;
+  if (f.slug === 'scp-8900-ex') return `<figure class="foto"><div class="cena porta" id="cena"><img class="pb" src="fotos/${f.foto}" width="938" height="606" alt="Estúdio fotográfico antigo, com câmera de fole e uma lua de papel"><img class="cor" src="fotos/${f.foto}" width="938" height="606" alt=""></div>${cap}<button class="bt" id="tocar" type="button">Encostar na foto</button></figure>`;
+  const bt = { 'scp-096': 'Olhar para o rosto', 's19-13': 'Bater no escudo', 's19-06': 'Carimbar' }[f.slug];
+  if (bt) return `<figure class="foto"><div class="cena porta" id="cena"><img src="fotos/${f.foto}" width="942" height="606" alt="${f.nome}, no jogo"></div>${cap}<button class="bt" id="brinca" type="button">${bt}</button></figure>`;
+  return `<figure class="foto"><a class="porta" href="fotos/${f.foto}"><img src="fotos/${f.foto}" width="942" height="606" alt="${f.nome}, no jogo"></a>${cap}</figure>`;
 }
 function ficha(f) {
   const ps = f.contencao.split('\n\n'), no = ps.filter(p => /^(No sítio|Quebra de contenção):/.test(p)), res = ps.filter(p => !no.includes(p));
@@ -87,13 +134,35 @@ function ficha(f) {
   <p class="passeio">« ${elo(a.slug)} | ${f.id} | ${elo(d.slug)} »</p>
   <p class="origem">${wiki ? `Baseado no <a href="https://scp-wiki.wikidot.com/${f.slug}">artigo original da SCP Wiki</a> (em inglês, com os autores), CC BY-SA 3.0.` : f.id.startsWith('S19') ? 'Anomalia criada para o jogo Contenções SCP.' : 'Baseado em material da SCP Wiki, CC BY-SA 3.0.'}</p>`;
 }
+/* pálpebras: o 173 só anda com elas fechadas */
+function pisca(c, fn) {
+  let n = 0, ocupado = false; [1, 2, 3].forEach(i => new Image().src = `fotos/173-${i}.webp`);
+  return { n: () => n, vai: () => { if (ocupado) return; ocupado = true; c.classList.add('fechado'); setTimeout(() => { n = (n + 1) % 4; $('img', c).src = `fotos/173-${n}.webp`; fn?.(n); c.classList.remove('fechado'); ocupado = false; }, anima ? 230 : 60); } };
+}
 const brincadeiras = {
   'scp-173'() {
-    const av = ['SCP-173 na sala de observação. Foto tirada por uma equipe de três pessoas.', 'Ele estava mais longe, não estava?', 'Não foi impressão sua.', 'Encostou no vidro. A Força-Tarefa foi avisada.'], c = $('#cena'), b = $('#piscar'); let n = 0, ocupado = false;
-    [1, 2, 3].forEach(i => new Image().src = `fotos/173-${i}.webp`);
-    b.onclick = () => { if (ocupado) return; ocupado = true; c.classList.add('fechado'); setTimeout(() => { n = (n + 1) % 4; $('img', c).src = `fotos/173-${n}.webp`; $('figcaption', c.parentNode).textContent = av[n]; b.textContent = n === 3 ? 'Chamar a Força-Tarefa' : 'Piscar'; c.classList.remove('fechado'); ocupado = false; }, calmo ? 60 : 230); };
+    const av = [legenda['scp-173'], 'Ele estava mais longe, não estava?', 'Não foi impressão sua.', 'Encostou no vidro. A Força-Tarefa foi avisada.'], c = $('#cena'), b = $('#piscar');
+    const p = pisca(c, n => { $('figcaption', c.parentNode).textContent = av[n]; b.textContent = n === 3 ? 'Chamar a Força-Tarefa' : 'Piscar'; if (n === 3 && anima) treme(c); });
+    b.onclick = p.vai;
+    if (anima) aCada(8000, () => { if (p.n() < 3) p.vai(); }); // você também pisca sem perceber
   },
-  'scp-8900-ex'() { const c = $('#cena'), b = $('#tocar'); b.onclick = () => { const on = c.classList.toggle('pego'); b.textContent = on ? 'Apagar a memória de todos' : 'Encostar na foto'; $('figcaption', c.parentNode).textContent = on ? 'A cor se espalhou. Sempre foi assim.' : legenda['scp-8900-ex']; }; },
+  'scp-096'() {
+    const c = $('#cena'), b = $('#brinca'), l = $('figcaption', c.parentNode); let n = 0;
+    b.onclick = () => { n++; l.textContent = ['Você olhou.', 'Ele ouviu você olhar.', 'São quatro pixels. Quatro. Ele já está a caminho.'][Math.min(n, 3) - 1]; b.textContent = n < 3 ? 'Olhar de novo' : 'Correr';
+      if (n === 4) { location.hash = 'scp-131'; return; }
+      if (anima) { treme($('.corpo'), 'panico'); const d = poe('rubro'); setTimeout(() => d.remove(), 900); } };
+  },
+  's19-13'() {
+    const c = $('#cena'), b = $('#brinca'), l = $('figcaption', c.parentNode); let n = 0, t; const pg = fim;
+    const toc = alto => { const d = poe('toc', c); d.textContent = 'toc'; d.style.left = (alto ? 8 + Math.random() * 14 : 62 + Math.random() * 16) + '%'; d.style.top = 20 + Math.random() * 45 + '%'; setTimeout(() => d.remove(), 800); if (anima) treme(c, alto ? 'tranco' : 'treme'); };
+    b.onclick = () => { n++; toc(); clearTimeout(t); t = setTimeout(async () => { const q = Math.min(n, 9); n = 0; for (let i = 0; i < q; i++) { if (fim !== pg) return; toc(1); await espera(420); } if (fim === pg) l.textContent = q > 1 ? `Você bateu ${q} vezes. Ele também.` : 'Uma batida. Uma resposta.'; }, 900); };
+  },
+  's19-06'() {
+    const c = $('#cena'), b = $('#brinca'), l = $('figcaption', c.parentNode); let n = 0;
+    b.onclick = () => { n++; const d = poe('carimbo' + (n > 2 ? ' ruim' : ''), c); d.textContent = n > 2 ? 'VOCÊ' : 'LIBERADO'; d.style.left = 8 + n * 17 % 40 + '%'; d.style.top = 14 + n * 23 % 52 + '%'; d.style.setProperty('--g', -16 + n * 11 % 30 + 'deg');
+      l.textContent = n > 2 ? 'Não era para passar de duas vezes.' : 'Carimbou, os guardas esquecem de você.'; if (n > 2) b.disabled = true; if (anima) treme(c, 'tranco'); };
+  },
+  'scp-8900-ex'() { const c = $('#cena'), b = $('#tocar'); b.onclick = c.onclick = e => { if (e.currentTarget === c) { const q = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - q.left) / q.width * 100 + '%'); c.style.setProperty('--y', (e.clientY - q.top) / q.height * 100 + '%'); } const on = c.classList.toggle('pego'); b.textContent = on ? 'Apagar a memória de todos' : 'Encostar na foto'; $('figcaption', c.parentNode).textContent = on ? 'A cor se espalhou. Sempre foi assim.' : legenda['scp-8900-ex']; }; },
 };
 
 /* ---------- menu lateral ---------- */
@@ -104,34 +173,79 @@ $('#lado').innerHTML = `<div class="bloco lilas"><a href="https://www.roblox.com
 <h2>Por classe</h2><p class="lin">${classes.map(c => elo('classe-' + limpa(c), c)).join(' | ')}</p>
 <h2>Feitas no sítio</h2><p>${elo('s19', 'Anomalias S19')}</p>
 <h2>Vida no sítio</h2><p>${elo('corredor', 'Transcrições')}</p><p>${elo('lidia', 'Lídia Moura')}</p>
-<h2>Arquivo</h2><p><a href="#sorteio">Ficha aleatória</a></p><p>${elo('sobre', 'Sobre e créditos')}</p></div>`;
+<h2>Arquivo</h2><p><a href="#sorteio">Ficha aleatória</a></p><p><button class="link" id="alarme" type="button">Testar o alarme</button></p><p><button class="link" id="liga" type="button"></button></p><p>${elo('sobre', 'Sobre e créditos')}</p></div>`;
 const bm = $('#abre'), lado = $('#lado'), menu = v => bm.setAttribute('aria-expanded', lado.classList.toggle('aberto', v));
 bm.onclick = () => menu();
 
+/* ---------- alarme ---------- */
+let soando = 0;
+$('#alarme').onclick = () => {
+  clearTimeout(soando); $('.alerta')?.remove(); menu(false); scrollTo({ top: 0, behavior: anima ? 'smooth' : 'auto' });
+  const f = F.filter(x => x.classe === 'Keter' && x.id !== 'SCP-096'), k = f[Math.random() * f.length | 0], d = document.createElement('div');
+  d.className = 'alerta'; d.setAttribute('role', 'status'); d.innerHTML = `<p><b>Alerta de contenção (teste)</b>${k.id} saiu da cela no Setor ${k.setor}. <a href="#${k.slug}">Ver a ficha</a></p>`;
+  $('#cabeca').append(d); raiz.classList.add('sirene');
+  const para = () => { clearTimeout(soando); raiz.classList.remove('sirene'); d.classList.add('sai'); setTimeout(() => d.remove(), 340); };
+  $('a', d).onclick = para; soando = setTimeout(para, 9000);
+};
+const liga = $('#liga'), rotuloLiga = () => { liga.textContent = anima ? 'Desligar animações' : 'Ligar animações'; }; rotuloLiga();
+liga.onclick = () => { anima = !anima; raiz.classList.toggle('anima', anima); try { localStorage.setItem('anima', anima ? 'sim' : 'nao'); } catch (e) { /* só não lembra na próxima visita */ } rotuloLiga(); primeira = true; origem = null; rota(); };
+
 /* ---------- rotas ---------- */
-let primeira = true;
+let primeira = true, voltas = 0, origem = null;
 const pag = $('#pagina');
 function mostra(titulo, html) {
   pag.innerHTML = `<h1 id="titulo" tabindex="-1">${titulo}</h1>${html}`;
   document.title = titulo + ' - Contenções SCP';
   if (!primeira) { scrollTo(0, 0); $('#titulo').focus({ preventScroll: true }); }
+  if (!primeira) $('.marca img').style.transform = `rotate(${++voltas * 120}deg)`; // a tranca gira um dente a cada porta
   primeira = false;
 }
+/* entra em cena: portas blindadas, tarjas, carimbo */
+const olho = new IntersectionObserver(es => { let i = 0; es.forEach(e => { if (e.isIntersecting) { e.target.style.setProperty('--d', i++ * 45 + 'ms'); e.target.classList.add('viu'); olho.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
+function decifra(el) {
+  const t = el.textContent; let n = 0; el.setAttribute('aria-label', t);
+  const id = setInterval(() => { n++; el.textContent = [...t].map((ch, i) => /[\dA-Z]/.test(ch) && i > n - 4 ? '0123456789███'[Math.random() * 13 | 0] : ch).join(''); if (n >= t.length + 4) { clearInterval(id); el.textContent = t; } }, 45);
+  fim.push(() => clearInterval(id));
+}
+function vida(h, f, morfou) {
+  if (morfou) $('.foto .porta')?.classList.add('aberta');
+  $$('.porta,.lista li,.classe,.novo li,#pagina tbody tr,#pagina blockquote', pag).forEach(e => olho.observe(e));
+  if (!anima) return;
+  if (f) {
+    decifra($('#titulo'));
+    let k = 0; $$('#pagina>p:not(.passeio):not(.origem),#pagina>blockquote p').forEach(p => { const ini = p.querySelector('strong'), s = document.createElement('span'); s.className = 'tarja'; s.style.setProperty('--d', 120 + k++ * 130 + 'ms'); while (ini ? ini.nextSibling : p.firstChild) s.append(ini ? ini.nextSibling : p.firstChild); p.append(s); });
+    const c = CLIMA[h]; if (c) chuva(document.body, c[0], c[1], true);
+    if (h === 's19-09') poe('farol'); if (h === 's19-02') poe('mare');
+  }
+  if (h === 'inicio') {
+    const v = s => $(`.vista[data-s=${s}]`); chuva(v('s19-12'), 'petala', 16); chuva(v('s19-13'), 'petala', 10); chuva(v('s19-11'), 'empate', 34);
+    const p = pisca(v('scp-173')); aCada(3600, p.vai);
+  }
+  if (h === 'lidia') $$('#pagina p').forEach((p, i) => { const t = p.textContent; let n = 0; p.setAttribute('aria-label', t); p.style.minHeight = p.offsetHeight + 'px'; p.textContent = ''; const z = setTimeout(() => { p.classList.add('digita'); const id = setInterval(() => { p.textContent = t.slice(0, n += 2); if (n >= t.length) { clearInterval(id); p.classList.toggle('digita', i === 1); } }, 22); fim.push(() => clearInterval(id)); }, i * 1900 + 250); fim.push(() => clearTimeout(z)); });
+}
+document.addEventListener('click', e => { origem = e.target.closest?.('.cartao,.mini') ? $('img', e.target.closest('.cartao,.mini')) : null; });
 function rota() {
+  const o = origem; origem = null;
+  if (!o || !anima || !document.startViewTransition || document.hidden) return monta();
+  o.style.viewTransitionName = 'foto';
+  const t = document.startViewTransition(() => { monta(true); const n = $('.foto .porta'); if (n) n.style.viewTransitionName = 'foto'; });
+  t.finished.finally(() => { const n = $('.foto .porta'); if (n) n.style.viewTransitionName = ''; });
+}
+function monta(morfou) {
   let h = location.hash.slice(1).toLowerCase();
   if (h === 'titulo') return;
-  menu(false);
+  menu(false); limpaPagina();
   if (h === 'sorteio') { h = F[Math.floor(Math.random() * F.length)].slug; history.replaceState(null, '', '#' + h); }
   if (h.startsWith('busca=')) {
     let t = h.slice(6); try { t = decodeURIComponent(t); } catch (e) { /* endereço digitado errado: usa como veio */ }
     const q = limpa(t).trim(), l = F.filter(f => limpa(f.id + ' ' + f.nome + ' ' + f.descricao).includes(q));
     $('#q').value = t;
-    return mostra('Busca', `<p>${l.length ? `${l.length} ${l.length > 1 ? 'fichas' : 'ficha'} para “${esc(t)}”.` : `Nada para “${esc(t)}”. Tente só o número.`}</p>${lista(l)}`);
+    return mostra('Busca', `<p>${l.length ? `${l.length} ${l.length > 1 ? 'fichas' : 'ficha'} para “${esc(t)}”.` : `Nada para “${esc(t)}”. Tente só o número.`}</p>${lista(l)}`), vida('busca');
   }
   const f = porSlug(h);
-  if (f) { mostra(f.id, ficha(f)); brincadeiras[h]?.(); return; }
+  if (f) { mostra(f.id, ficha(f)); vida(h, f, morfou); brincadeiras[h]?.(); return; }
   const p = P[h] || P[{ arquivo: 'anomalias', ipe: 'inicio' }[h]] || P.inicio;
-  mostra(p[0], p[1]());
+  mostra(p[0], p[1]()); vida(P[h] ? h : 'inicio');
 }
 $('#busca').addEventListener('submit', e => { e.preventDefault(); const t = $('#q').value.trim(); if (!t) return; const n = limpa(t).replace(/\s+/g, '-'), d = porSlug(n) || porSlug('scp-' + n); location.hash = d ? d.slug : 'busca=' + encodeURIComponent(t); });
 addEventListener('hashchange', rota);

@@ -43,8 +43,8 @@ table{border-collapse:collapse;width:100%;margin:.6em 0 1.2em}th,td{border:1px s
 .foto>a,.foto .cena{display:block;position:relative;overflow:hidden}.foto img{display:block;width:100%}
 .foto figcaption{border-top:1px solid #666;padding:.45em .6em;font-size:.82rem;font-weight:700;text-align:center;line-height:1.35}
 .foto .bt{display:block;width:100%;border-width:1px 0 0;border-radius:0;font-size:.95rem;padding:.5em}
-.cena .palp{position:absolute;left:0;right:0;height:51%;background:#000;transition:transform .16s ease-in}.palp.c{top:0;transform:translateY(-101%)}.palp.b{bottom:0;transform:translateY(101%)}.fechado .palp{transform:none}
-.cena .pb{filter:grayscale(1) contrast(1.06)}.cena .cor{position:absolute;inset:0;height:100%;clip-path:circle(0 at 50% 60%);transition:clip-path 2.4s ease-out}.pego .cor{clip-path:circle(150% at 50% 60%)}
+.palp{position:absolute;left:0;right:0;height:51%;background:#000;transition:transform .16s ease-in}.palp.c{top:0;transform:translateY(-101%)}.palp.b{bottom:0;transform:translateY(101%)}.fechado .palp{transform:none}
+.cena .pb{filter:grayscale(1) contrast(1.06)}.cena .cor{position:absolute;inset:0;height:100%;clip-path:circle(0 at var(--x,50%) var(--y,60%));transition:clip-path 2.4s ease-out}.pego .cor{clip-path:circle(150% at var(--x,50%) var(--y,60%))}
 details.dobra{margin:1.2em 0}details.dobra summary{cursor:pointer;color:var(--link);font-weight:700;list-style:none;display:inline-block}summary::-webkit-details-marker{display:none}
 .dobra summary::before{content:"+ "}.dobra[open] summary::before{content:"\2212\00a0"}.dobra .reg{margin-top:.8em}
 .passeio{clear:both;text-align:center;font-size:.86rem;font-weight:700;margin:2.6em 0 1em!important}
@@ -53,7 +53,7 @@ details.dobra{margin:1.2em 0}details.dobra summary{cursor:pointer;color:var(--li
 .lista{list-style:none;padding:0!important}.lista li{display:flex;gap:.5em;align-items:baseline;border-bottom:1px solid #eee;padding:.22em 0}
 .lista a{flex:none}.lista em{margin-left:auto;flex:none;font-style:normal;font-size:.82rem;color:#555}.lista em::before{content:"";display:inline-block;width:.75em;height:.75em;background:var(--k);margin-right:.45em}
 /* classes */
-.classe{clear:both;border-left:10px solid var(--k);padding:2px 0 2px 18px;margin:0 0 26px;overflow:hidden}
+.classe{clear:both;position:relative;padding:2px 0 2px 28px;margin:0 0 26px;overflow:hidden}.classe::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--k)}
 #pagina .classe h2{margin:0 0 .3em}.classe .mini{float:right;width:210px;margin:4px 0 8px 20px;border:1px solid #666}.classe .mini img{display:block}
 /* início */
 .aviso{border:1px solid #ddd;background:#fff;box-shadow:0 1px 5px #0003;text-align:center;padding:16px 12px 14px;margin:0 0 22px;position:relative;overflow:hidden}
@@ -62,7 +62,7 @@ details.dobra{margin:1.2em 0}details.dobra summary{cursor:pointer;color:var(--li
 .cartoes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 8px}
 .cartao{border:1px solid #ddd;box-shadow:0 1px 4px #0003;background:#fff;display:flex;flex-direction:column;color:var(--txt);font-weight:400}.cartao:hover{text-decoration:none;box-shadow:0 2px 9px #6005}
 .cartao small{align-self:flex-start;background:#7a3838;color:#fff;font-weight:700;font-size:.8rem;padding:.22em 2em .22em .6em;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
-.cartao img{display:block;width:100%;aspect-ratio:16/8.4;object-fit:cover}.cartao b{font:700 1.28rem/1.2 "Trebuchet MS",Verdana,sans-serif;color:var(--link);padding:.5em .6em .1em}.cartao i{padding:0 .75em .8em;line-height:1.45}
+.vista{display:block;position:relative;overflow:hidden;aspect-ratio:16/8.4}.cartao img{display:block;width:100%;height:100%;object-fit:cover}.cartao b{font:700 1.28rem/1.2 "Trebuchet MS",Verdana,sans-serif;color:var(--link);padding:.5em .6em .1em}.cartao i{padding:0 .75em .8em;line-height:1.45}
 .novo{list-style:none;padding:0!important}.novo li{border-bottom:1px solid #eee;padding:.35em 0}
 .fala{margin:0!important}
 footer{background:#444;color:#ccc;font-size:.78rem;border-top:1px solid #222}footer .dentro{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:6px 0}footer p{margin:0}footer a{color:#fff}
@@ -75,4 +75,63 @@ body{background-position:0 130px}
 .bloco p{line-height:2}
 }
 @media (max-width:560px){.foto{float:none;width:100%;margin:0 0 18px}.selo{float:none;width:max-content;margin:0 0 16px}.cartoes{grid-template-columns:1fr}.classe .mini{float:none;width:100%;margin:0 0 10px}.lista li{flex-wrap:wrap}.lista span{flex:1 1 40%}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- movimento (só com a classe anima no html) ---------- */
+html:not(.anima) *{transition:none!important}
+.corpo{position:relative;z-index:1}#cabeca,footer{position:relative;z-index:2}
+.chuva{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.chuva.fundo{position:fixed;z-index:0}
+.link{background:none;border:0;padding:0;color:var(--link);font-weight:700;cursor:pointer;text-align:left}.link:hover{text-decoration:underline}
+.mini,.foto .porta{display:block;position:relative;overflow:hidden}
+/* a tranca do cabeçalho */
+.marca img{transition:transform .9s cubic-bezier(.7,-.25,.25,1.3)}
+.anima .marca:hover img{transform:rotate(120deg)}
+.anima .marca b{animation:liga 1.5s steps(1) .2s both}
+@keyframes liga{0%,12%,30%{opacity:.15}6%,22%,38%,100%{opacity:1}}
+.faixa a{position:relative}.anima .faixa a::after,.anima .bloco p a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}.anima .faixa a:hover::after{transform:none}
+.anima .bloco p a{position:relative;display:inline-block;transition:translate .18s}.anima .bloco p:not(.lin) a:hover{translate:5px 0;text-decoration:none}.anima .bloco p a:hover::after{transform:none}.anima .bloco p a:hover{text-decoration:none}
+.anima .bt{transition:transform .08s}.anima .bt:active{transform:translateY(2px)}
+/* porta blindada em cada foto */
+.anima .porta::before,.anima .porta::after{content:"";position:absolute;z-index:3;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(135deg,#e8b90c 0 9px,#1b1b1b 9px 18px) var(--lado) 0/14px 100% no-repeat,linear-gradient(#0000 47%,#0006 47% 53%,#0000 53%),linear-gradient(90deg,#6e747b,#a3a9af 50%,#757b82)}
+.anima .porta::before{left:0;--lado:100%}.anima .porta::after{right:0;--lado:0}
+.anima .porta.viu::before{animation:abreE 1s cubic-bezier(.75,0,.3,1) calc(.25s + var(--d,0ms)*3) both}.anima .porta.viu::after{animation:abreD 1s cubic-bezier(.75,0,.3,1) calc(.25s + var(--d,0ms)*3) both}
+.anima .porta.aberta::before,.anima .porta.aberta::after{display:none}
+@keyframes abreE{18%{transform:translateX(-3%)}26%{transform:translateX(-2%)}to{transform:translateX(-102%)}}@keyframes abreD{18%{transform:translateX(3%)}26%{transform:translateX(2%)}to{transform:translateX(102%)}}
+.anima .porta img{transition:scale .6s cubic-bezier(.2,.7,.2,1)}.anima .cartao:hover img,.anima a.porta:hover img{scale:1.07}
+.anima .cartao{transition:translate .25s,box-shadow .25s}.anima .cartao:hover{translate:0 -4px}
+/* tarja que vai saindo */
+.anima .tarja{background:linear-gradient(#161616,#161616) 100% 0/0 100% no-repeat;animation:tarja .75s cubic-bezier(.6,0,.3,1) var(--d) backwards}
+@keyframes tarja{from{background-size:100% 100%}}
+.anima .lista li,.anima .novo li{position:relative}
+.anima .lista li::after,.anima .novo li::after{content:"";position:absolute;inset:2px 0;background:var(--k,#7a3838);transform-origin:right}
+.anima .lista li.viu::after,.anima .novo li.viu::after{animation:corre .55s cubic-bezier(.6,0,.2,1) var(--d,0ms) both}
+@keyframes corre{to{transform:scaleX(0)}}
+.anima .lista li{transition:background .2s,padding .2s}.anima .lista li:hover{background:color-mix(in srgb,var(--k) 14%,#fff);padding-left:8px}
+.anima .lista li em::before{transition:rotate .35s}.anima .lista li:hover em::before{rotate:180deg}
+.anima tbody tr{background:linear-gradient(#7a3838,#7a3838) 100% 0/100% 100% no-repeat}.anima tbody tr.viu{background-size:0 100%;transition:background-size .5s cubic-bezier(.6,0,.2,1) var(--d,0ms)}
+.anima .classe::before{transform:scaleY(0);transform-origin:top}.anima .classe.viu::before{transform:none;transition:transform .8s cubic-bezier(.3,.9,.3,1) .1s}
+.anima blockquote p.fala,.anima blockquote p.fala+p{opacity:0}.anima blockquote.viu p{animation:diz .25s both}
+.anima blockquote.viu p:nth-child(2){animation-delay:.9s}.anima blockquote.viu p:nth-child(3){animation-delay:1.8s}.anima blockquote.viu p:nth-child(4){animation-delay:2.7s}.anima blockquote.viu p:nth-child(5){animation-delay:3.6s}
+@keyframes diz{from{opacity:0;transform:translateX(-10px)}to{opacity:1}}
+.digita::after{content:"";display:inline-block;width:.55em;height:1.05em;background:#333;vertical-align:-.15em;margin-left:2px;animation:cursor 1s steps(1) infinite}@keyframes cursor{50%{opacity:0}}
+/* carimbo do início */
+.anima .aviso::before{animation:gira 80s linear infinite;inset:50% auto auto 50%;width:230px;height:230px;margin:-115px}@keyframes gira{to{transform:rotate(1turn)}}
+.anima .aviso strong{animation:bate .45s cubic-bezier(.5,0,.9,.5) .7s both}.anima .aviso{animation:tranco .3s 1.12s}
+@keyframes bate{from{opacity:0;transform:scale(2.8) rotate(-9deg)}60%{opacity:1}to{transform:none}}
+@keyframes tranco{25%{transform:translate(-3px,4px)}60%{transform:translate(2px,-2px)}}
+.tranco{animation:tranco .28s}.treme{animation:treme .4s}@keyframes treme{20%{transform:translateX(-5px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.panico{animation:treme .16s 5}.rubro{position:fixed;inset:0;z-index:9;pointer-events:none;box-shadow:inset 0 0 160px 50px #a00;animation:some .9s both}@keyframes some{to{opacity:0}}
+.toc{position:absolute;z-index:4;font:800 1.7rem "Montserrat Alternates",sans-serif;color:#fff;text-shadow:0 0 5px #000,0 2px 2px #000;pointer-events:none}.anima .toc{animation:toc .8s both}@keyframes toc{0%{transform:scale(.3)}25%{transform:scale(1.25)}100%{transform:translateY(-26px);opacity:0}}
+.carimbo{position:absolute;z-index:2;border:4px solid #1c7a32;color:#1c7a32;background:#fffb;font-weight:800;letter-spacing:.06em;padding:.1em .4em;rotate:var(--g);pointer-events:none}.carimbo.ruim{border-color:#b01;color:#b01}.anima .carimbo{animation:bate .22s cubic-bezier(.5,0,.9,.5) both}
+/* páginas com clima */
+.farol{position:fixed;z-index:0;left:50%;top:60%;width:250vmax;height:250vmax;margin:-125vmax;pointer-events:none;background:conic-gradient(#ffd95a88 0 4deg,#ffd95a00 26deg 180deg,#ffd95a66 180deg 184deg,#ffd95a00 206deg);animation:gira 14s linear infinite}
+.mare{position:fixed;z-index:3;left:-10%;width:120%;bottom:-46px;height:110px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 110' preserveAspectRatio='none'%3E%3Cpath fill='%23100c10' d='M0 22Q50 0 100 22T200 22T300 22T400 22V110H0z'/%3E%3Cpath fill='none' stroke='%23736a86' stroke-width='3' d='M0 22Q50 0 100 22T200 22T300 22T400 22'/%3E%3C/svg%3E") 0 0/400px 110px repeat-x;animation:onda 5s linear infinite,sobe 11s ease-in-out infinite alternate}
+@keyframes onda{to{background-position-x:400px}}@keyframes sobe{from{transform:translateY(36px)}}
+/* alarme */
+.alerta{position:relative;z-index:1;background:#0a0000;border-bottom:2px solid #e33;overflow:hidden}.alerta p{width:min(1040px,100% - 32px);margin:0 auto;color:#fff;padding:.55em 0;font-weight:700}.alerta b{display:block;color:#f99;font-size:.82rem}.alerta a{color:#fff;text-decoration:underline}
+.anima .alerta{animation:abreAl .35s both}.anima .alerta.sai{animation:abreAl .35s reverse both}@keyframes abreAl{from{max-height:0}to{max-height:110px}}@keyframes desce{from{transform:translateY(-70px);opacity:0}}
+.anima #cabeca::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(closest-side,#f22c,#f220) 0 50%/44% 260% no-repeat,radial-gradient(closest-side,#f22c,#f220) 100% 50%/44% 260% no-repeat}
+.sirene.anima #cabeca::before{opacity:1;animation:varre 1.9s ease-in-out infinite alternate}@keyframes varre{from{background-position:-70% 50%,170% 50%}to{background-position:170% 50%,-70% 50%}}
+#cabeca>.dentro,.faixa{position:relative;z-index:1}
+.anima details.dobra{interpolate-size:allow-keywords}.anima .dobra::details-content{height:0;overflow:hidden;transition:height .35s,content-visibility .35s allow-discrete}.anima .dobra[open]::details-content{height:auto}
+::view-transition-group(foto){animation-duration:.45s}
+@media (max-width:820px){.anima #lado.aberto{animation:desce .3s}}
