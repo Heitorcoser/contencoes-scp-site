@@ -47,7 +47,7 @@ function chuva(pai, tipo, n, fundo) {
 const poe = (cls, pai = document.body) => { const d = document.createElement('div'); d.className = cls; d.setAttribute('aria-hidden', 'true'); pai.append(d); fim.push(() => d.remove()); return d; };
 const treme = (el, cls = 'treme') => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 /* o que cada anomalia faz com a página dela */
-const CLIMA = { 's19-12': ['petala', 34], 's19-13': ['petala', 22], 'scp-457': ['brasa', 60], 's19-11': ['empate', 80], 'scp-682': ['bolha', 34], 'scp-106': ['gota', 26], 'scp-035': ['gota', 16], 's19-01': ['nota', 18], 's19-04': ['nota', 18], 'scp-999': ['gosma', 22] };
+const CLIMA = { 's19-12': ['petala', 34], 's19-13': ['petala', 22], 'scp-457': ['brasa', 60], 's19-11': ['empate', 80], 'scp-682': ['bolha', 34], 'scp-106': ['gota', 26], 'scp-035': ['gota', 16], 's19-01': ['nota', 18], 's19-04': ['nota', 18], 'scp-999': ['gosma', 22], 's19-16': ['bolha', 18], 's19-17': ['empate', 60], 's19-19': ['bolha', 26], 's19-21': ['brasa', 30] };
 
 /* ---------- dados ---------- */
 const K = { Seguro: '#2f9a3a', Euclide: '#e0a000', Keter: '#c81e1e', Thaumiel: '#2c6fc4', Explicado: '#3f9cc4', Hiemal: '#6d7fd0', Cernunnos: '#c79a10', Herne: '#6b7f35' };
@@ -86,14 +86,14 @@ const grupos = l => S.map(([n, nome, d]) => { const g = l.filter(f => f.setor ==
 const par = t => t.split('\n').filter(Boolean).map(p => `<p>${esc(p)}</p>`);
 const rotulo = (r, ps) => ps.map((p, i) => i ? p : p.replace('<p>', `<p><strong>${r}:</strong> `)).join('');
 const cartao = (s, faixa, txt) => { const f = porSlug(s); return `<a class="cartao" href="#${s}"><small>${faixa}</small><span class="vista porta" data-s="${s}"><img src="fotos/${s === 'scp-173' ? '173-0.webp' : f.foto}" width="942" height="606" alt="">${s === 'scp-173' ? '<i class="palp c"></i><i class="palp b"></i>' : ''}</span><b>${f.id}: ${f.nome}</b><i>${txt}</i></a>`; };
-const legenda = { 'scp-096': 'SCP-096. Rosto coberto pela Segurança.', 'scp-173': 'SCP-173 na sala de observação. Foto tirada por uma equipe de três pessoas.', 'scp-8900-ex': 'O estúdio de 1935, antes do contato.', 's19-13': 'S19-13 no posto dele. O cervo está logo atrás.', 's19-12': 'S19-12 no jardim do corredor B.' };
+const legenda = { 'scp-096': 'SCP-096. Rosto coberto pela Segurança.', 'scp-173': 'SCP-173 na sala de observação. Foto tirada por uma equipe de três pessoas.', 'scp-8900-ex': 'O estúdio de 1935, antes do contato.', 's19-13': 'S19-13 no posto dele. O cervo está logo atrás.', 's19-12': 'S19-12 no jardim do corredor B.', 'scp-087': 'Última foto da câmera recuperada na 7ª volta.', 'scp-106': 'SCP-106. O fotógrafo pediu transferência.', 's19-15-ex': 'A ossada do S19-15-EX. A sombra é por conta dela.', 's19-18': 'A cidade dos Miúdos. Hoje tem jogo.', 's19-19': 'S19-19 passando pela estação de escuta.', 's19-20': 'S19-20 no poleiro. Ao fundo, o SCP-682, sem comentários.', 's19-21': 'S19-21 na cela do SCP-106.' };
 
 const P = {
   inicio: ['Arquivo do Sítio‑19', () => `<div class="aviso"><span>AVISO: O BANCO DE DADOS DO SÍTIO‑19 É</span><strong>CONFIDENCIAL</strong><span>PESSOAL NÃO AUTORIZADO VAI TRABALHAR DE CLASSE-D</span></div>
   <p>Contenções SCP é um jogo de Roblox dentro do Sítio‑19. Você escolhe uma equipe e tenta terminar o turno inteiro, com ${F.length} anomalias do outro lado das portas. Este arquivo tem a ficha de cada uma, com o que fazer quando ela escapa.</p>
-  <div class="cartoes">${cartao('s19-12', 'Para ver de perto', 'Um cervo de galhada florida que cura quem chega calmo. Votaram, e a porta dele foi retirada.')}${cartao('s19-13', 'Chegou agora', 'Vestiu a porta que tiraram do jardim. Nunca disse por quê.')}${cartao('scp-173', 'Não pisque', 'Enquanto alguém olha, ele não se mexe. Combine a piscada.')}${cartao('s19-11', 'Em andamento', 'Gelo e brasa na mesma partida de xadrez há quatro milhões de lances.')}</div>
+  <div class="cartoes">${cartao('s19-19', 'Para ver de perto', 'Uma baleia que nada dentro das paredes. Passa a cada quatro minutos.')}${cartao('s19-21', 'Chegou agora', 'Mora na cela do SCP-106 para manter um lampião aceso.')}${cartao('scp-173', 'Não pisque', 'Enquanto alguém olha, ele não se mexe. Combine a piscada.')}${cartao('scp-087', 'Não desça sozinho', 'Treze degraus, um patamar, e de novo. O choro vem de baixo.')}</div>
   <h2>Por onde começar</h2><ul><li>${elo('classes', 'O que cada classe quer dizer')}</li><li>${elo('anomalias', 'A lista completa de anomalias')}</li><li>${elo('guia', 'Guia do novato')}: cartões, cura e o que fazer no alarme</li><li>${elo('equipes', 'Equipes')} e ${elo('carreiras', 'carreiras')}</li></ul>
-  <h2>Últimas entradas no arquivo</h2><ul class="novo">${['s19-13', 's19-12', 's19-11', 'scp-8900-ex'].map(s => `<li>${elo(s)} - ${porSlug(s).nome} (${porSlug(s).classe})</li>`).join('')}</ul>`],
+  <h2>Últimas entradas no arquivo</h2><ul class="novo">${['s19-21', 's19-20', 's19-19', 's19-18', 's19-17', 's19-16', 's19-15-ex', 's19-14-ex'].map(s => `<li>${elo(s)} - ${porSlug(s).nome} (${porSlug(s).classe})</li>`).join('')}</ul>`],
   anomalias: ['Lista de anomalias', () => `<p>Toda anomalia contida no sítio, por setor. As de código S19 foram criadas para o jogo; as outras vêm da SCP Wiki.</p>${grupos(F)}`],
   classes: ['Classes de objeto', () => `<p>A classe não mede o perigo. Ela mede o trabalho que dá manter a coisa guardada. Um botão que acaba com o mundo é Seguro, desde que ninguém aperte.</p><h2>As comuns</h2>${classes.slice(0, 4).map(secClasse).join('')}<h2>As raras</h2><p>Nem tudo cabe em fácil, imprevisível ou fujão. Para o resto, inventaram nomes.</p>${raras.map(secClasse).join('')}`],
   s19: ['Anomalias do Sítio‑19', () => `<p>As de código S19 não vieram da wiki. Foram descobertas no próprio sítio, ou seja, a gente inventou.</p>${lista(F.filter(f => f.id.startsWith('S19')))}`],
@@ -105,7 +105,7 @@ const P = {
   carreiras: ['Carreiras', () => `<p>Cada carreira fica salva, mesmo trocando de equipe. No último posto de Guarda, Força-Tarefa e Caos vem uma bazuca junto do uniforme.</p>${Object.entries(CA).map(([n, p]) => { const [a, b] = n.split(', por '); return `<h2>${a}</h2><table><thead><tr><th>Posto</th><th>${b[0].toUpperCase() + b.slice(1)}</th></tr></thead><tbody>${p.split('|').map(x => { const i = x.indexOf(' '); return `<tr><td>${x.slice(i + 1)}</td><td>${x.slice(0, i)}</td></tr>`; }).join('')}</tbody></table>`; }).join('')}`],
   corredor: ['Transcrições do corredor', () => `<p>Os funcionários do sítio trabalham, brigam, jogam lixo no chão e conversam quando acham que ninguém está ouvindo. Estas são falas do jogo.</p>${CO.map(c => `<blockquote>${c.map(([q, t], i) => `<p${i < c.length - 1 ? ' class="fala"' : ''}><strong>${q}:</strong> ${t}</p>`).join('')}</blockquote>`).join('')}`],
   lidia: ['Lídia Moura, arquivista', () => `<p>O corpo dela morreu no arquivo, no Incidente 079-03. A gravação continuou no servidor, e responde.</p><p>Nos terminais do 2º andar ou pelo celular, pergunte onde fica uma sala, como conter uma anomalia ou o que aconteceu com a página dois do relatório.</p>`],
-  sobre: ['Sobre e créditos', () => `<p><strong>Contenções SCP</strong> é um projeto de fãs, sem ligação oficial com a SCP Foundation Wiki.</p><p>As anomalias com código SCP se baseiam em textos dos autores da <a href="https://scp-wiki.wikidot.com/">SCP Foundation Wiki</a>, sob licença <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR">CC BY-SA 3.0</a>. Cada ficha leva ao artigo original, onde estão os nomes dos autores. Os textos deste site seguem a mesma licença.</p><p>O SCP-8900-EX é de tunedtoadeadchannel. As classes Explicado, Hiemal e Cernunnos também vêm da wiki. A classe Herne e as anomalias S19 foram criadas para o jogo.</p><p>O visual é inspirado no tema Sigma-9 da wiki, refeito do zero. O emblema foi redesenhado a partir do símbolo da Fundação SCP.</p><p>A aparência clássica do SCP-173 vem da escultura “Untitled 2004”, de Izumi Kato, que não faz parte da licença Creative Commons.</p>`],
+  sobre: ['Sobre e créditos', () => `<p><strong>Contenções SCP</strong> é um projeto de fãs, sem ligação oficial com a SCP Foundation Wiki.</p><p>As anomalias com código SCP se baseiam em textos dos autores da <a href="https://scp-wiki.wikidot.com/">SCP Foundation Wiki</a>, sob licença <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR">CC BY-SA 3.0</a>. Cada ficha leva ao artigo original, onde estão os nomes dos autores. Os textos deste site seguem a mesma licença.</p><p>O SCP-8900-EX é de tunedtoadeadchannel. O SCP-087 é de Zaeyde, e o rosto usado aqui foi adaptado de imagem de CityToast. As classes Explicado, Hiemal e Cernunnos também vêm da wiki. A classe Herne e as anomalias S19 foram criadas para o jogo.</p><p>O visual é inspirado no tema Sigma-9 da wiki, refeito do zero. O emblema foi redesenhado a partir do símbolo da Fundação SCP.</p><p>A aparência clássica do SCP-173 vem da escultura “Untitled 2004”, de Izumi Kato, que não faz parte da licença Creative Commons.</p>`],
 };
 function secClasse(c) {
   const [a, b, ex] = CL[c], l = F.filter(f => f.classe === c), f = porSlug(ex);
@@ -119,7 +119,7 @@ function foto(f) {
   const cap = `<figcaption>${legenda[f.slug] || `${f.id}, ${f.nome}.`}</figcaption>`;
   if (f.slug === 'scp-173') return `<figure class="foto"><div class="cena porta" id="cena"><img src="fotos/173-0.webp" width="942" height="606" alt="SCP-173, estátua clara de rosto pintado, no meio da cela"><i class="palp c"></i><i class="palp b"></i></div>${cap}<button class="bt" id="piscar" type="button">Piscar</button></figure>`;
   if (f.slug === 'scp-8900-ex') return `<figure class="foto"><div class="cena porta" id="cena"><img class="pb" src="fotos/${f.foto}" width="938" height="606" alt="Estúdio fotográfico antigo, com câmera de fole e uma lua de papel"><img class="cor" src="fotos/${f.foto}" width="938" height="606" alt=""></div>${cap}<button class="bt" id="tocar" type="button">Encostar na foto</button></figure>`;
-  const bt = { 'scp-096': 'Olhar para o rosto', 's19-13': 'Bater no escudo', 's19-06': 'Carimbar' }[f.slug];
+  const bt = { 'scp-096': 'Olhar para o rosto', 's19-13': 'Bater no escudo', 's19-06': 'Carimbar', 'scp-087': 'Descer um lance', 's19-20': 'Piscar' }[f.slug];
   if (bt) return `<figure class="foto"><div class="cena porta" id="cena"><img src="fotos/${f.foto}" width="942" height="606" alt="${f.nome}, no jogo"></div>${cap}<button class="bt" id="brinca" type="button">${bt}</button></figure>`;
   return `<figure class="foto"><a class="porta" href="fotos/${f.foto}"><img src="fotos/${f.foto}" width="942" height="606" alt="${f.nome}, no jogo"></a>${cap}</figure>`;
 }
@@ -161,6 +161,16 @@ const brincadeiras = {
     const c = $('#cena'), b = $('#brinca'), l = $('figcaption', c.parentNode); let n = 0;
     b.onclick = () => { n++; const d = poe('carimbo' + (n > 2 ? ' ruim' : ''), c); d.textContent = n > 2 ? 'VOCÊ' : 'LIBERADO'; d.style.left = 8 + n * 17 % 40 + '%'; d.style.top = 14 + n * 23 % 52 + '%'; d.style.setProperty('--g', -16 + n * 11 % 30 + 'deg');
       l.textContent = n > 2 ? 'Não era para passar de duas vezes.' : 'Carimbou, os guardas esquecem de você.'; if (n > 2) b.disabled = true; if (anima) treme(c, 'tranco'); };
+  },
+  'scp-087'() { // cada lance apaga um pouco a foto; no quinto a luz falha e ele está perto
+    const c = $('#cena'), b = $('#brinca'), l = $('figcaption', c.parentNode), im = $('img', c); let n = 0; new Image().src = 'fotos/087-rosto.webp'; im.style.transition = 'filter .5s';
+    const av = ['13 degraus e um patamar.', 'O choro não ficou mais perto.', 'A lâmpada daqui está cansada.', 'Ele não estava nesse patamar.', 'Suba.'];
+    b.onclick = () => { if (n === 5) { n = 0; im.src = 'fotos/scp-087.webp'; im.style.filter = ''; l.textContent = legenda['scp-087']; b.textContent = 'Descer um lance'; return; }
+      l.textContent = av[n++]; im.style.filter = `brightness(${1 - n * .2})`; if (n === 5) { im.src = 'fotos/087-rosto.webp'; im.style.filter = ''; b.textContent = 'Subir correndo'; if (anima) treme(c, 'panico'); } };
+  },
+  's19-20'() {
+    const c = $('#cena'), b = $('#brinca'), l = $('figcaption', c.parentNode), im = $('img', c); let n = 0; c.insertAdjacentHTML('beforeend', '<i class="palp c"></i><i class="palp b"></i>');
+    b.onclick = () => { c.classList.add('fechado'); setTimeout(() => { n++; im.style.transform = n % 2 ? 'scaleX(-1)' : ''; l.textContent = ['Ela não saiu do lugar.', 'Trocou de poleiro. Você piscou.'][n % 2]; c.classList.remove('fechado'); }, anima ? 230 : 60); };
   },
   'scp-8900-ex'() { const c = $('#cena'), b = $('#tocar'); b.onclick = c.onclick = e => { if (e.currentTarget === c) { const q = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - q.left) / q.width * 100 + '%'); c.style.setProperty('--y', (e.clientY - q.top) / q.height * 100 + '%'); } const on = c.classList.toggle('pego'); b.textContent = on ? 'Apagar a memória de todos' : 'Encostar na foto'; $('figcaption', c.parentNode).textContent = on ? 'A cor se espalhou. Sempre foi assim.' : legenda['scp-8900-ex']; }; },
 };
@@ -218,7 +228,7 @@ function vida(h, f, morfou) {
     if (h === 's19-09') poe('farol'); if (h === 's19-02') poe('mare');
   }
   if (h === 'inicio') {
-    const v = s => $(`.vista[data-s=${s}]`); chuva(v('s19-12'), 'petala', 16); chuva(v('s19-13'), 'petala', 10); chuva(v('s19-11'), 'empate', 34);
+    const v = s => $(`.vista[data-s=${s}]`); $$('.vista').forEach(e => { const c = CLIMA[e.dataset.s]; if (c) chuva(e, c[0], Math.ceil(c[1] / 2)); });
     const p = pisca(v('scp-173')); aCada(3600, p.vai);
   }
   if (h === 'lidia') $$('#pagina p').forEach((p, i) => { const t = p.textContent; let n = 0; p.setAttribute('aria-label', t); p.style.minHeight = p.offsetHeight + 'px'; p.textContent = ''; const z = setTimeout(() => { p.classList.add('digita'); const id = setInterval(() => { p.textContent = t.slice(0, n += 2); if (n >= t.length) { clearInterval(id); p.classList.toggle('digita', i === 1); } }, 22); fim.push(() => clearInterval(id)); }, i * 1900 + 250); fim.push(() => clearTimeout(z)); });
